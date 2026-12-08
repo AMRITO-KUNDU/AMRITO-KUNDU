@@ -1061,3 +1061,60 @@ body:not(.user-is-tabbing) a:focus {
 .gh-stars__count {
     font-weight: 700;
 }
+
+
+/* ----- GitHub contribution heatmap ----- */
+
+.heatmap {
+    max-width: 780px;
+    margin-top: var(--gutter-medium);
+    padding: 1.8rem 2rem 1.4rem;
+    background: #f4f2f4;
+    border-radius: 10px;
+}
+
+.heatmap[hidden] {
+    display: none;
+}
+
+.heatmap__scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.heatmap__chart {
+    display: block;
+    width: 100%;
+    max-width: 722px;
+    height: auto;
+}
+
+.heatmap__caption {
+    margin: 1.2rem 0 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: #4a4248;
+}
+
+.heatmap__caption a {
+    color: #c2183f;
+    text-decoration: none;
+}
+
+.heatmap__caption a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .heatmap {
+        margin-top: var(--gutter-normal);
+        padding: 1.4rem 1.4rem 1.2rem;
+    }
+
+    .heatmap__chart {
+        width: 640px;
+        max-width: none;
+    }
+}
