@@ -51,7 +51,7 @@
         hakertrade
       </h1>
 
-      <p class="cs-lede">A market terminal that explains a move before it reports one: how much was the market, how much was the sector, how much was the company — with the publisher behind each claim.</p>
+      <p class="cs-lede">A market terminal that explains a move before it reports one &mdash; how much was the market, how much the sector, how much the company &mdash; with the publisher behind every claim.</p>
 
       <dl class="cs-meta">
         <div>
@@ -85,36 +85,36 @@
 
       <section class="cs-section">
         <h2>The problem</h2>
-        <p>Following more than one market means six tabs: an NSE watchlist in one, a US screener in another, the wires in a third, and a spreadsheet quietly doing the currency maths. Nothing tells you which venue is open. Worse, when a holding falls there is no way to tell whether the market fell, its sector fell, or the company did — and every article you read is happy to offer a reason without saying where it came from.</p>
+        <p>Following more than one market means six tabs: an NSE watchlist in one, a US screener in another, the wires in a third, and a spreadsheet quietly doing the currency maths. Nothing tells you which venue is open. And when a holding falls there is no way to tell whether the market fell, its sector fell or the company did &mdash; while every article you read offers a reason without saying where it came from.</p>
       </section>
 
       <section class="cs-section">
         <h2>What I built</h2>
-        <p>A terminal over the US, India, the UK and Japan, plus crypto and major currency pairs, with every instrument priced in its own currency and stamped with its session. The core of it is attribution: each move is split into a market component, a sector component and a company component, and the company part is tied to the publishers that reported it — wires, filings and exchange notices, each with the time it was filed. When nothing was published, the page says so and shows a dash.</p>
-        <p>Around that: a screener, four-way comparison on a shared start point, watchlists with cost basis, price alerts delivered by email and Telegram, and an assistant that calls the market tools and cites the sources it used.</p>
+        <p>A terminal over the US, India, the UK and Japan, plus crypto and major currency pairs &mdash; every instrument priced in its own currency and stamped with its session, so a rupee listing and a yen listing are never compared without saying so. The core is attribution: each move is split into a market component, a sector component and a company component, and the company part is tied to the publishers that reported it &mdash; wires, filings and exchange notices, each with the time it was filed. When nothing was published, the page says so and shows a dash.</p>
+        <p>Around that: a screener, four-way comparison from a shared start point, watchlists with cost basis, price alerts by email and Telegram, and an assistant that calls the market tools and cites what it read.</p>
       </section>
 
       <section class="cs-section">
         <h2>How it is built</h2>
-        <p>The backend is a plugin core. Market data, news, AI, auth, storage and notifications each sit behind a stable interface and are chosen at startup, so the same code runs against live feeds or an illustrative dataset without a conditional in a route. The frontend is a thin client that asks for finished JSON — it never talks to a data provider, so changing one is configuration rather than a rewrite.</p>
-        <p>Alerts run on a scheduled Cloudflare Worker that renders and sends the email, which keeps mail credentials out of the API entirely. The worker also holds the market calendar: outside session hours, with nothing armed, it returns before touching the database, so an idle night costs nothing and Postgres is allowed to sleep.</p>
+        <p>The backend is a plugin core. Market data, news, AI, auth, storage and notifications each sit behind a stable interface and are chosen at startup, so the same code runs against live feeds or an illustrative dataset without a conditional in a route. The frontend is a thin client that asks for finished JSON &mdash; it never talks to a data provider, so swapping one is configuration rather than a rewrite.</p>
+        <p>Alerts run on a scheduled Cloudflare Worker that renders and sends the email, keeping mail credentials out of the API entirely. The same worker holds the market calendar: outside session hours, with nothing armed, it returns before touching the database &mdash; so an idle night costs nothing and Postgres is free to sleep.</p>
       </section>
 
       <section class="cs-section">
         <h2>Decisions that shaped it</h2>
         <ul class="cs-decisions">
-          <li><strong>Recency outranks relevance.</strong> Ranking headlines by relevance alone put a strong story from last week above this morning's rate decision. The score is now halved every twelve hours before it ranks, so freshness decides the order and relevance decides what is worth showing at all.</li>
-          <li><strong>One story, not six.</strong> Fourteen publishers running the same wire copy used to appear fourteen times. Near-duplicates are collapsed with a SimHash pre-filter and word overlap, and the count of outlets that carried a story is kept and shown — the cheapest credibility signal there is.</li>
-          <li><strong>Charts from a library, indicators in the browser.</strong> TradingView's open-source <em>lightweight-charts</em> rather than a hand-rolled SVG, with indicators computed client-side: no server cost, and more of them than the paid product it competes with.</li>
+          <li><strong>Recency outranks relevance.</strong> Ranking headlines by relevance alone put a strong story from last week above this morning's rate decision. The score is halved every twelve hours before it ranks: freshness decides the order, relevance decides what is worth showing at all.</li>
+          <li><strong>One story, not six.</strong> Fourteen publishers running the same wire copy used to appear fourteen times. Near-duplicates collapse under a SimHash pre-filter and word overlap, and the count of outlets that carried a story is kept and shown &mdash; the cheapest credibility signal there is.</li>
+          <li><strong>Charts from a library, indicators in the browser.</strong> TradingView's open-source <em>lightweight-charts</em> instead of a hand-rolled SVG, with indicators computed client-side: no server cost, and more of them than the paid product it competes with.</li>
           <li><strong>Drawings in time and price, never pixels.</strong> A line drawn at a level still sits at that level after a zoom, a pan or a reload.</li>
           <li><strong>A dash is a feature.</strong> Most large single-stock moves happen on days with no news at all. The page is built to say so, because inventing a plausible reason is the easiest thing in this category to do.</li>
-          <li><strong>Every number traces to a publisher, or it does not ship.</strong> The same rule applies to the assistant: it answers from tool calls and names what it read.</li>
+          <li><strong>Every number traces to a publisher, or it does not ship.</strong> The same rule binds the assistant: it answers from tool calls and names what it read.</li>
         </ul>
       </section>
 
       <section class="cs-section">
         <h2>Where it stands</h2>
-        <p>Live at hakertrade.xyz with 43 prerendered public pages, a plugin core that swaps every external dependency, news drawn from fourteen publisher feeds plus a global index, and a charting engine with indicators, drawing tools and export. Designed, built and shipped solo.</p>
+        <p>Live at hakertrade.xyz with 43 prerendered public pages, a plugin core that swaps every external dependency, news from fourteen publisher feeds plus a global index, and a charting engine with indicators, drawing tools and export. Designed, built and shipped solo.</p>
       </section>
 
       <a href="../index.html#work" class="btn btn--pink cs-back">

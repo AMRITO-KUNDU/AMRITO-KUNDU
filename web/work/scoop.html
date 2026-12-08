@@ -51,7 +51,7 @@
         Scoop
       </h1>
 
-      <p class="cs-lede">Paste the chaos. Get the plan.</p>
+      <p class="cs-lede">One capture screen for the school email, the work thread and the group chat &mdash; and one plan that survives the week.</p>
 
       <dl class="cs-meta">
         <div>
@@ -93,41 +93,34 @@
 
       <section class="cs-section">
         <h2>The problem</h2>
-        <p>The problem is not information, it is checking. Gmail for the school notice, Slack for work, Teams because one client lives there, Discord for a single server, Instagram because someone DMs instead of texting, a calendar half the invitations never reach, a booking page checked from memory. Each app is easy. Together they cost a dozen context switches a day, and every one starts with the same question: is there anything in here? Usually there is not, and you still had to look.</p>
+        <p>The problem is not information. It is checking. The school notice sits in Gmail, the thread that matters is in Slack, one client only uses Teams, one server only lives in Discord, and the invitation arrives by DM instead of text. The calendar never received half of it, and the booking page gets checked from memory. Each app is easy on its own. Together they cost a dozen context switches a day, and each one opens with the same question &mdash; is there anything in here? Usually not. You looked anyway.</p>
       </section>
 
       <section class="cs-section">
         <h2>What I built</h2>
-        <p>One screen takes anything: pasted text from an email or a group chat, a photograph of a
-          letter, a voice note, or a document. A model pulls out the events, deadlines, tasks and
-          RSVPs and turns them into an editable plan. Each item keeps the date it came from, and the
-          plan can be filtered to today, this week or any date. Anything with a fixed date can be
-          sent to Google Calendar; tasks without a time go to Google Tasks.</p>
-        <p>Three behaviours matter more than the count. It ignores you: your own sent mail, your own messages and your own Instagram DMs are filtered before they reach the list. It forgets: delete the email, cancel the event, drop the booking, and the item leaves the plan. And it is honest: every connector declares its trigger, read and action capabilities, and the card states where a platform has no real-time events instead of implying it does.</p>
+        <p>One screen takes anything: pasted text from an email or a group chat, a photograph of a letter, a voice note, a document. What comes back is an editable plan &mdash; events, deadlines, tasks and RSVPs &mdash; with each item keeping the date it arrived from, and a filter for today, this week or any date. Anything with a fixed date can be sent to Google Calendar; tasks without a time go to Google Tasks.</p>
+        <p>Three behaviours matter more than the feature list. It ignores you: your own sent mail, your own messages and your own Instagram DMs are filtered before they reach the list. It forgets: delete the email, cancel the event, drop the booking, and the item leaves the plan. And it is honest: every connector declares what it can trigger, read and act on, and a card says plainly where a platform has no real-time events instead of implying it does.</p>
       </section>
 
       <section class="cs-section">
         <h2>How I built it</h2>
-        <p>TanStack Start with TypeScript and Tailwind for the web app, with an Expo client reading the same API. Clerk handles authentication; PostgreSQL stores plan items, with pglite for local development. Composio brokers every OAuth, so the app never holds a provider token.</p>
-        <p>Real-time delivery uses Composio trigger instances and a webhook endpoint that verifies an HMAC signature over the webhook id, timestamp and body before anything is written. Gmail, Google Calendar, Outlook and Slack push events; Discord polls one channel you name; Teams, Instagram and Cal.com have no stream to subscribe to, so those refresh on sync. Two structures do the heavy lifting: a connector registry where one entry describes an app and every list in the app derives from it, and a reconciliation pass that removes rows whose source item no longer exists.</p>
+        <p>TanStack Start with TypeScript and Tailwind for the web app, and an Expo client reading the same API. Clerk handles authentication, PostgreSQL stores plan items, pglite runs local development, and Composio brokers every OAuth so the app never holds a provider token.</p>
+        <p>Real-time delivery runs on Composio trigger instances and a webhook endpoint that verifies an HMAC signature over the webhook id, timestamp and body before anything is written. Gmail, Google Calendar, Outlook and Slack push events; Discord polls the one channel you name; Teams, Instagram and Cal.com have no stream to subscribe to, so those refresh on sync. Two structures carry the weight: a connector registry, where a single entry describes an app and every list in the product derives from it, and a reconciliation pass that drops rows whose source item no longer exists.</p>
       </section>
 
       <section class="cs-section">
         <h2>Key decisions</h2>
         <ul class="cs-decisions">
-          <li><strong>Removed the AI.</strong> The first version extracted tasks from pasted text with a language model. It produced confident nonsense — flagging a routine security notice as needing immediate review — on a problem the app could read directly. Deleting it made the product smaller and truer: every item now comes from a record.</li>
-          <li><strong>Delete on absence only when absence is proven.</strong> Removing an item because it was not in a read is wrong if the read was capped at fifty, if the connector cannot read at all, or if the provider returned an empty page by accident. Reconciliation requires a complete read, a read-capable connector and a non-empty result.</li>
+          <li><strong>Removed the AI.</strong> The first version used a language model to pull tasks out of pasted text. It produced confident nonsense &mdash; flagging a routine security notice as needing immediate review &mdash; on a problem the app could read directly. Deleting it made the product smaller and truer: every item now traces to a record rather than a guess.</li>
+          <li><strong>Delete on absence only when absence is proven.</strong> Removing an item because it was missing from a read is wrong when the read was capped at fifty, when the connector cannot read at all, or when the provider returned an empty page by accident. Reconciliation now demands all three: a complete read, a read-capable connector, a non-empty result.</li>
           <li><strong>Read-only by default.</strong> SCOOP reads your accounts. It creates calendar events and tasks only when asked, and never replies, edits or marks anything handled on your behalf.</li>
-          <li><strong>Say what it cannot do.</strong> One line on a connector card — "no event stream, refreshes on sync" — prevents a support thread and a broken promise.</li>
+          <li><strong>Say what it cannot do.</strong> One line on a connector card &mdash; &ldquo;no event stream, refreshes on sync&rdquo; &mdash; saves a support thread and a broken promise.</li>
         </ul>
       </section>
 
       <section class="cs-section">
         <h2>Result</h2>
-        <p>Silver Award (2nd Place) at the CSC Back-to-School Hackathon, and selected for the Hackyard
-          Build 2026 in-person round at IIT Guwahati from thousands of applicants. The submission
-          shipped as a working product: a capture screen on web and phone, an editable plan with a
-          month view, Google Calendar and Tasks as destinations, and a mobile client on the same API.</p>
+        <p>Silver Award (2nd place) at the CSC Back-to-School Hackathon, and a place in the Hackyard Build 2026 in-person round at IIT Guwahati, chosen from thousands of applicants. It shipped working: capture on web and phone, an editable plan with a month view, Google Calendar and Tasks as destinations, and a mobile client on the same API.</p>
       </section>
 
       <a href="../index.html#work" class="btn btn--pink cs-back">
