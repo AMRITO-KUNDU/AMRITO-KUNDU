@@ -1066,11 +1066,8 @@ body:not(.user-is-tabbing) a:focus {
 /* ----- GitHub contribution heatmap ----- */
 
 .heatmap {
-    max-width: 780px;
+    max-width: 662px;
     margin-top: var(--gutter-medium);
-    padding: 1.8rem 2rem 1.4rem;
-    background: #f4f2f4;
-    border-radius: 10px;
 }
 
 .heatmap[hidden] {
@@ -1086,7 +1083,6 @@ body:not(.user-is-tabbing) a:focus {
 .heatmap__chart {
     display: block;
     width: 100%;
-    max-width: 722px;
     height: auto;
 }
 
@@ -1095,11 +1091,11 @@ body:not(.user-is-tabbing) a:focus {
     font-family: 'Jost', sans-serif;
     font-size: 1.4rem;
     line-height: 1.4;
-    color: #4a4248;
+    color: #8a8288;
 }
 
 .heatmap__caption a {
-    color: #c2183f;
+    color: var(--pink);
     text-decoration: none;
 }
 
@@ -1110,11 +1106,10 @@ body:not(.user-is-tabbing) a:focus {
 @media (max-width: 600px) {
     .heatmap {
         margin-top: var(--gutter-normal);
-        padding: 1.4rem 1.4rem 1.2rem;
     }
 
     .heatmap__chart {
-        width: 640px;
+        width: 620px;
         max-width: none;
     }
 }

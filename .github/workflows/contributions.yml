@@ -1,0 +1,39 @@
+name: Update contribution graph
+
+# GitHub exposes the contribution calendar as public HTML with no CORS header,
+# so it can only be read server-side. This job regenerates the SVG once a day
+# and commits it, which keeps the page a plain static file with no third-party
+# request and no token anywhere near the browser.
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate web/assets/contributions.svg
+        run: python scripts/contributions.py
+
+      - name: Commit if the graph changed
+        run: |
+          if git diff --quiet -- web/assets/contributions.svg; then
+            echo "No change since the last run."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/assets/contributions.svg
+          git commit -m "chore: refresh contribution graph"
+          git push
