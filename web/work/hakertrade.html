@@ -51,7 +51,7 @@
         hakertrade
       </h1>
 
-      <p class="cs-lede">A market terminal that explains a move before it reports one &mdash; how much was the market, how much the sector, how much the company &mdash; with the publisher behind every claim.</p>
+      <p class="cs-lede">Six venues, four currencies, and a session stamp on every price. Designed, built and shipped solo &mdash; to find out what this kind of product costs to make.</p>
 
       <dl class="cs-meta">
         <div>
@@ -84,8 +84,8 @@
       />
 
       <section class="cs-section">
-        <h2>The problem</h2>
-        <p>Following more than one market means six tabs: an NSE watchlist in one, a US screener in another, the wires in a third, and a spreadsheet quietly doing the currency maths. Nothing tells you which venue is open. And when a holding falls there is no way to tell whether the market fell, its sector fell or the company did &mdash; while every article you read offers a reason without saying where it came from.</p>
+        <h2>Why I built it</h2>
+        <p>Reading more than one market means six tabs, a watchlist in each, and a spreadsheet quietly doing the currency maths. I wanted to know what it takes to replace that with one screen &mdash; and what breaks when a single person has to handle four timezones, fourteen publisher feeds, alerts that must fire unattended, and a chart that has to survive a reload. The answer was more plumbing than features, which is the useful part.</p>
       </section>
 
       <section class="cs-section">
@@ -105,7 +105,7 @@
         <ul class="cs-decisions">
           <li><strong>Recency outranks relevance.</strong> Ranking headlines by relevance alone put a strong story from last week above this morning's rate decision. The score is halved every twelve hours before it ranks: freshness decides the order, relevance decides what is worth showing at all.</li>
           <li><strong>One story, not six.</strong> Fourteen publishers running the same wire copy used to appear fourteen times. Near-duplicates collapse under a SimHash pre-filter and word overlap, and the count of outlets that carried a story is kept and shown &mdash; the cheapest credibility signal there is.</li>
-          <li><strong>Charts from a library, indicators in the browser.</strong> TradingView's open-source <em>lightweight-charts</em> instead of a hand-rolled SVG, with indicators computed client-side: no server cost, and more of them than the paid product it competes with.</li>
+          <li><strong>Charts from a library, indicators in the browser.</strong> An open-source charting engine instead of a hand-rolled SVG, with indicators computed client-side: no server cost, and more of them than the paid terminals give you.</li>
           <li><strong>Drawings in time and price, never pixels.</strong> A line drawn at a level still sits at that level after a zoom, a pan or a reload.</li>
           <li><strong>A dash is a feature.</strong> Most large single-stock moves happen on days with no news at all. The page is built to say so, because inventing a plausible reason is the easiest thing in this category to do.</li>
           <li><strong>Every number traces to a publisher, or it does not ship.</strong> The same rule binds the assistant: it answers from tool calls and names what it read.</li>
