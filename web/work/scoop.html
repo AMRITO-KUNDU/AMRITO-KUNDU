@@ -51,7 +51,7 @@
         Scoop
       </h1>
 
-      <p class="cs-lede">One capture screen for the school email, the work thread and the group chat &mdash; and one plan that survives the week.</p>
+      <p class="cs-lede">Describe your week the way you'd say it out loud. Scoop turns it into a plan with dates, order and owners &mdash; then keeps it true when the week moves.</p>
 
       <dl class="cs-meta">
         <div>
@@ -93,13 +93,13 @@
 
       <section class="cs-section">
         <h2>The problem</h2>
-        <p>The problem is not information. It is checking. The school notice sits in Gmail, the thread that matters is in Slack, one client only uses Teams, one server only lives in Discord, and the invitation arrives by DM instead of text. The calendar never received half of it, and the booking page gets checked from memory. Each app is easy on its own. Together they cost a dozen context switches a day, and each one opens with the same question &mdash; is there anything in here? Usually not. You looked anyway.</p>
+        <p>The problem was never capture. It's the planning tax. Every list you have kept started as an empty field and a small act of faith &mdash; that you would remember the notice, the thread that matters, the invitation that came by DM instead of text. So the list becomes another thing to maintain: sorted, dated, re-sorted on Sunday night, and the first thing to collapse in a busy week. The typing was never the work. The deciding was.</p>
       </section>
 
       <section class="cs-section">
         <h2>What I built</h2>
-        <p>One screen takes anything: pasted text from an email or a group chat, a photograph of a letter, a voice note, a document. What comes back is an editable plan &mdash; events, deadlines, tasks and RSVPs &mdash; with each item keeping the date it arrived from, and a filter for today, this week or any date. Anything with a fixed date can be sent to Google Calendar; tasks without a time go to Google Tasks.</p>
-        <p>Three behaviours matter more than the feature list. It ignores you: your own sent mail, your own messages and your own Instagram DMs are filtered before they reach the list. It forgets: delete the email, cancel the event, drop the booking, and the item leaves the plan. And it is honest: every connector declares what it can trigger, read and act on, and a card says plainly where a platform has no real-time events instead of implying it does.</p>
+        <p>One field takes anything: a sentence, a pasted thread, a photo of a letter, a voice note. What comes back is a plan, not a list &mdash; events, deadlines, tasks and RSVPs, each carrying the date it came from, each editable, each movable in one tap. Ask for today, this week or any date. Anything with a fixed time goes to Google Calendar; anything without one goes to Google Tasks.</p>
+        <p>The model reads; the app decides. Extraction proposes and a schema disposes, so an item only enters the plan if it carries a source, a date and a type. Nothing arrives as a confident guess. Three behaviours matter more than any feature: it ignores you, it forgets, and it is honest. Your own sent mail and messages are filtered before they reach the list; delete the email, cancel the event, drop the booking, and the item leaves the plan; and where a platform has no real-time events, a card says so instead of implying it does.</p>
       </section>
 
       <section class="cs-section">
@@ -111,7 +111,7 @@
       <section class="cs-section">
         <h2>Key decisions</h2>
         <ul class="cs-decisions">
-          <li><strong>Removed the AI.</strong> The first version used a language model to pull tasks out of pasted text. It produced confident nonsense &mdash; flagging a routine security notice as needing immediate review &mdash; on a problem the app could read directly. Deleting it made the product smaller and truer: every item now traces to a record rather than a guess.</li>
+          <li><strong>The model reads; the schema decides.</strong> An early version let the model write straight into the plan. It was fluent and occasionally wrong &mdash; flagging a routine security notice as needing immediate review &mdash; on a problem the app could read directly. Generation became extraction: the model proposes structured items, and a validator drops anything without a source, a date and a type. The plan stayed editable, and every line still traces to something you actually received.</li>
           <li><strong>Delete on absence only when absence is proven.</strong> Removing an item because it was missing from a read is wrong when the read was capped at fifty, when the connector cannot read at all, or when the provider returned an empty page by accident. Reconciliation now demands all three: a complete read, a read-capable connector, a non-empty result.</li>
           <li><strong>Read-only by default.</strong> SCOOP reads your accounts. It creates calendar events and tasks only when asked, and never replies, edits or marks anything handled on your behalf.</li>
           <li><strong>Say what it cannot do.</strong> One line on a connector card &mdash; &ldquo;no event stream, refreshes on sync&rdquo; &mdash; saves a support thread and a broken promise.</li>
