@@ -51,7 +51,7 @@
         Munin
       </h1>
 
-      <p class="cs-lede">One calm feed for about 110 Indian newsrooms.</p>
+      <p class="cs-lede">One story per frame, full screen, and nothing to learn. 137 feeds from 75 newsrooms, read as flashcards.</p>
 
       <dl class="cs-meta">
         <div>
@@ -78,19 +78,19 @@
     <div class="row">
 
       <img
-        src="../assets/project-6.png"
+        src="../assets/project-6.png?v=2"
         class="cs-hero"
-        alt="Munin screenshot"
+        alt="Munin reels feed: one news story per full screen card"
       />
 
       <section class="cs-section">
         <h2>The problem</h2>
-        <p>Keeping up with Indian news means a dozen tabs, three apps and a group chat forwarding screenshots. Nothing reads well across outlets, and nothing remembers what you already saw.</p>
+        <p>The problem was never a shortage of news. It was the shape it arrives in: tabs, sections, an infinite feed, and five different ways to watch the same stream &mdash; most of which you scroll straight past. Reading a dozen outlets meant a dozen layouts, and none of them remembered what you had already seen.</p>
       </section>
 
       <section class="cs-section">
         <h2>What I built</h2>
-        <p>Munin pulls live headlines from around 110 Indian newsrooms and lays them out three ways — a chronological feed, a reels-style stack for skimming, and topic browsing. You can follow the outlets you trust, save stories for later, and write your own take on anything you read.</p>
+        <p>Munin is one story per frame. Full screen, one headline at a time, swipe when you are done &mdash; the product is flashcards and scrolling, and there is nothing to configure before you start. Behind that, headlines from 137 feeds across 53 countries are pulled and clustered, so the same event told by several outlets sits on a single card with the count of who reported it. You can follow the outlets you trust, save a story for later, and write your own take on what you read.</p>
       </section>
 
       <section class="cs-section">
@@ -102,13 +102,13 @@
         <h2>Key decisions</h2>
         <ul class="cs-decisions">
           <li>Normalised every feed on the server — doing it client-side would have meant a dozen CORS failures and a slow first paint.</li>
-          <li>Built three reading modes because skimming, browsing and deep reading are different jobs.</li>
+          <li>One card at a time, with the list as the fallback. The reels are the home screen because a story you can finish in one screen beats a list you skim past; the chronological feed stays one tap away for scanning.</li>
         </ul>
       </section>
 
       <section class="cs-section">
         <h2>Result</h2>
-        <p>Live, with a catalogue of around 110 newsrooms and three reading modes over one normalised feed.</p>
+        <p>Live, with 137 feeds from 75 newsrooms across 53 countries, read one card at a time.</p>
       </section>
 
       <a href="../index.html#work" class="btn btn--pink cs-back">
